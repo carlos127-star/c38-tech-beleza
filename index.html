@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>C38 Tech e Beleza — Celulares, Eletrônicos e Beleza</title>
+    <style>
+        :root {
+            --bg-body: #f4f6f9;
+            --bg-card: #ffffff;
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --whatsapp: #16a34a;
+            --whatsapp-dark: #15803d;
+            --text-main: #111827;
+            --text-muted: #6b7280;
+            --border: #e5e7eb;
+            --badge-used: #f59e0b;
+            --badge-new: #10b981;
+            --danger: #ef4444;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-main);
+        }
+
+        header {
+            background: var(--bg-card);
+            border-bottom: 1px solid var(--border);
+            padding: 16px 5%;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--text-main);
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--primary);
+        }
+
+        .search-box {
+            flex: 1;
+            min-width: 220px;
+            max-width: 420px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 10px 14px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 0.95rem;
+            background: var(--bg-body);
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #1e3a8a, #2563eb);
+            color: white;
+            padding: 45px 20px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 1.9rem;
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            max-width: 600px;
+            margin: 0 auto;
+            opacity: 0.92;
+            font-size: 1rem;
+        }
+
+        .container {
+            max-width: 1150px;
+            margin: 0 auto;
+            padding: 25px 16px 80px;
+        }
+
+        .filters {
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+            padding-bottom: 10px;
+            margin-bottom: 24px;
+        }
+
+        .filter-btn {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            padding: 9px 18px;
+            border-radius: 999px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: 0.2s;
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+
+        .card-img {
+            height: 190px;
+            background: #e5e7eb;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .card-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .card-placeholder {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            text-align: center;
+            padding: 10px;
+        }
+
+        .badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: white;
+            background: var(--primary);
+        }
+
+        .badge.seminovo {
+            background: var(--badge-used);
+        }
+
+        .badge.novo {
+            background: var(--badge-new);
+        }
+
+        .card-body {
+            padding: 16px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-cat {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .card-title {
+            font-size: 1.1rem;
+            margin-bottom: 6px;
+        }
+
+        .card-desc {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            margin-bottom: 14px;
+            line-height: 1.4;
+            flex: 1;
+        }
+
+        .card-price {
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: var(--text-main);
+            margin-bottom: 12px;
+        }
+
+        .btn {
+            padding: 11px 16px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            font-size: 0.95rem;
+            text-align: center;
+            text-decoration: none;
+            display: inline-block;
+            transition: 0.2s;
+        }
+
+        .btn-whats {
+            background: var(--whatsapp);
+            color: white;
+            width: 100%;
+        }
+
+        .btn-whats:hover {
+            background: var(--whatsapp-dark);
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+            padding: 6px 10px;
+            font-size: 0.8rem;
+        }
+
+        .floating-adm {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            background: var(--text-main);
+            color: white;
+            border: none;
+            font-weight: 800;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+            cursor: pointer;
+            z-index: 900;
+        }
+
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.65);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            padding: 16px;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .modal-box {
+            background: var(--bg-card);
+            border-radius: 14px;
+            padding: 24px;
+            width: 100%;
+            max-width: 520px;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 14px;
+            right: 16px;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-muted);
+        }
+
+        .form-group {
+            margin-bottom: 12px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 0.95rem;
+        }
+
+        .adm-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            margin-bottom: 8px;
+            gap: 10px;
+        }
+
+        footer {
+            background: var(--bg-card);
+            border-top: 1px solid var(--border);
+            text-align: center;
+            padding: 24px 16px;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="#" class="logo">C38 <span>Tech e Beleza</span></a>
+        <div class="search-box">
+            <input type="text" id="search-input" placeholder="Buscar celular, fone, creme, serviço...">
+        </div>
+    </header>
+
+    <section class="hero">
+        <h1>C38 Tech e Beleza</h1>
+        <p>Celulares usados revisados, eletrônicos, cremes, condicionadores e serviços com pedido direto no WhatsApp: (38) 98860-2890.</p>
+    </section>
+
+    <main class="container">
+        <div class="filters">
+            <button class="filter-btn active" onclick="setCategory('todos', this)">Todos</button>
+            <button class="filter-btn" onclick="setCategory('celulares', this)">Celulares Usados</button>
+            <button class="filter-btn" onclick="setCategory('eletronicos', this)">Eletrônicos</button>
+            <button class="filter-btn" onclick="setCategory('beleza', this)">Beleza & Cabelos</button>
+            <button class="filter-btn" onclick="setCategory('servicos', this)">Serviços</button>
+        </div>
+
+        <div class="grid" id="product-grid"></div>
+    </main>
+
+    <button class="floating-adm" onclick="openAdm()">ADM</button>
+
+    <div id="adm-login" class="modal-overlay hidden">
+        <div class="modal-box" style="max-width: 380px;">
+            <button class="close-btn" onclick="closeModal('adm-login')">&times;</button>
+            <h2 style="margin-bottom: 8px;">Painel C38 Tech e Beleza</h2>
+            <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 16px;">Digite a senha de administrador:</p>
+            <div class="form-group">
+                <input type="password" id="adm-pass" class="form-control" placeholder="Senha">
+            </div>
+            <p id="adm-err" style="color: var(--danger); font-size: 0.85rem; margin-bottom: 10px; display: none;">Senha incorreta.</p>
+            <button class="btn btn-primary" style="width: 100%;" onclick="loginAdm()">Entrar</button>
+        </div>
+    </div>
+
+    <div id="adm-panel" class="modal-overlay hidden">
+        <div class="modal-box">
+            <button class="close-btn" onclick="closeModal('adm-panel')">&times;</button>
+            <h2 style="margin-bottom: 14px;">Gerenciar Produtos e Serviços</h2>
+
+            <div class="form-group">
+                <label>Nome do Produto ou Serviço</label>
+                <input type="text" id="p-name" class="form-control" placeholder="Ex: iPhone 11 128GB ou Condicionador 500ml">
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                <div class="form-group">
+                    <label>Categoria</label>
+                    <select id="p-cat" class="form-control">
+                        <option value="celulares">Celulares Usados</option>
+                        <option value="eletronicos">Eletrônicos</option>
+                        <option value="beleza">Beleza & Cabelos</option>
+                        <option value="servicos">Serviços</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Condição / Selo</label>
+                    <select id="p-badge" class="form-control">
+                        <option value="Seminovo">Seminovo</option>
+                        <option value="Novo">Novo</option>
+                        <option value="Serviço">Serviço</option>
+                        <option value="Oferta">Oferta</option>
+                    </select>
+                </div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                <div class="form-group">
+                    <label>Preço (Ex: R$ 1.150,00)</label>
+                    <input type="text" id="p-price" class="form-control" placeholder="R$ 0,00">
+                </div>
+                <div class="form-group">
+                    <label>Link da Foto (opcional)</label>
+                    <input type="text" id="p-img" class="form-control" placeholder="https://...">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Descrição</label>
+                <input type="text" id="p-desc" class="form-control" placeholder="Estado do aparelho, volume do creme, serviço...">
+            </div>
+
+            <button class="btn btn-primary" style="width: 100%; margin-bottom: 20px;" onclick="addProduct()">+ Adicionar à Vitrine</button>
+
+            <h3 style="font-size: 1rem; margin-bottom: 10px;">Itens Cadastrados</h3>
+            <div id="adm-list"></div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 C38 Tech e Beleza — WhatsApp: (38) 98860-2890</p>
+    </footer>
+    <script>
+        const whatsappNumber = '5538988602890';
+
+        /**
+         * @typedef {Object} ProductItem
+         * @property {number} id
+         * @property {string} name
+         * @property {string} category
+         * @property {string} badge
+         * @property {string} price
+         * @property {string} img
+         * @property {string} desc
+         */
+
+        /** @type {ProductItem[]} */
+        const defaultProducts = [
+            {
+                id: 1,
+                name: 'Samsung Galaxy A54 128GB',
+                category: 'celulares',
+                badge: 'Seminovo',
+                price: 'R$ 1.150,00',
+                img: '',
+                desc: 'Aparelho usado revisado, bateria boa, acompanha carregador.'
+            },
+            {
+                id: 2,
+                name: 'Fone Bluetooth TWS Pro',
+                category: 'eletronicos',
+                badge: 'Novo',
+                price: 'R$ 89,90',
+                img: '',
+                desc: 'Som estéreo, estojo carregador e ótimo acabamento.'
+            },
+            {
+                id: 3,
+                name: 'Creme de Pentear e Condicionador 500ml',
+                category: 'beleza',
+                badge: 'Novo',
+                price: 'R$ 54,90',
+                img: '',
+                desc: 'Maciez, hidratação e desembaraço para o dia a dia.'
+            },
+            {
+                id: 4,
+                name: 'Manutenção e Troca de Película',
+                category: 'servicos',
+                badge: 'Serviço',
+                price: 'A partir de R$ 50,00',
+                img: '',
+                desc: 'Serviço rápido com atendimento direto pelo WhatsApp.'
+            }
+        ];
+
+        /** @type {ProductItem[]} */
+        let products = JSON.parse(localStorage.getItem('c38_products') || 'null') || defaultProducts;
+        let currentCategory = 'todos';
+        let searchTerm = '';
+
+        /** @type {Record<string, string>} */
+        const categoryLabels = {
+            celulares: 'Celulares Usados',
+            eletronicos: 'Eletrônicos',
+            beleza: 'Beleza & Cabelos',
+            servicos: 'Serviços'
+        };
+
+        /**
+         * @param {number} id
+         */
+        window.removeProduct = function (id) {
+            if (confirm('Deseja remover este item?')) {
+                products = products.filter(function (/** @type {ProductItem} */ p) {
+                    return p.id !== id;
+                });
+                localStorage.setItem('c38_products', JSON.stringify(products));
+                renderProducts();
+            }
+        };
+
+        function renderProducts() {
+            const grid = document.getElementById('product-grid');
+            const admList = document.getElementById('adm-list');
+            if (!grid || !admList) return;
+
+            grid.innerHTML = '';
+            admList.innerHTML = '';
+
+            products.forEach(function (/** @type {ProductItem} */ item) {
+                const matchCat = currentCategory === 'todos' || item.category === currentCategory;
+                const matchSearch = item.name.toLowerCase().includes(searchTerm) || item.desc.toLowerCase().includes(searchTerm);
+
+                if (matchCat && matchSearch) {
+                    const badgeClass = item.badge.toLowerCase() === 'seminovo' ? 'seminovo' : (item.badge.toLowerCase() === 'novo' ? 'novo' : '');
+                    const imgHtml = item.img
+                        ? `<img src="${item.img}" alt="${item.name}">`
+                        : `<div class="card-placeholder">Sem foto cadastrada</div>`;
+
+                    const msg = encodeURIComponent(`Olá! Vi na *C38 Tech e Beleza* o item *${item.name}* (${item.price}). Ainda está disponível?`);
+                    const whatsLink = `https://wa.me/${whatsappNumber}?text=${msg}`;
+
+                    const card = document.createElement('div');
+                    card.className = 'card';
+                    card.innerHTML = `
+                        <div class="card-img">
+                            <span class="badge ${badgeClass}">${item.badge}</span>
+                            ${imgHtml}
+                        </div>
+                        <div class="card-body">
+                            <span class="card-cat">${categoryLabels[item.category] || item.category}</span>
+                            <h3 class="card-title">${item.name}</h3>
+                            <p class="card-desc">${item.desc}</p>
+                            <div class="card-price">${item.price}</div>
+                            <a href="${whatsLink}" target="_blank" class="btn btn-whats">Pedir no WhatsApp</a>
+                        </div>
+                    `;
+                    grid.appendChild(card);
+                }
+
+                const row = document.createElement('div');
+                row.className = 'adm-item';
+                row.innerHTML = `
+                    <div>
+                        <strong>${item.name}</strong><br>
+                        <small style="color: var(--text-muted);">${categoryLabels[item.category] || item.category} • ${item.price}</small>
+                    </div>
+                    <button class="btn btn-danger" onclick="removeProduct(${item.id})">Excluir</button>
+                `;
+                admList.appendChild(row);
+            });
+        }
+
+        /**
+         * @param {string} cat
+         * @param {HTMLElement} btn
+         */
+        function setCategory(cat, btn) {
+            currentCategory = cat;
+            document.querySelectorAll('.filter-btn').forEach(function (b) {
+                b.classList.remove('active');
+            });
+            btn.classList.add('active');
+            renderProducts();
+        }
+
+        const searchInput = document.getElementById('search-input');
+        if (searchInput) {
+            searchInput.addEventListener('input', function (e) {
+                const target = /** @type {HTMLInputElement | null} */ (e.target);
+                searchTerm = target ? target.value.toLowerCase().trim() : '';
+                renderProducts();
+            });
+        }
+
+        function openAdm() {
+            const panel = document.getElementById('adm-panel');
+            const login = document.getElementById('adm-login');
+            if (sessionStorage.getItem('c38_adm') === 'true') {
+                if (panel) panel.classList.remove('hidden');
+            } else {
+                const passInput = /** @type {HTMLInputElement | null} */ (document.getElementById('adm-pass'));
+                const errMsg = document.getElementById('adm-err');
+                if (passInput) passInput.value = '';
+                if (errMsg) errMsg.style.display = 'none';
+                if (login) login.classList.remove('hidden');
+            }
+        }
+
+        /**
+         * @param {string} id
+         */
+        function closeModal(id) {
+            const modal = document.getElementById(id);
+            if (modal) modal.classList.add('hidden');
+        }
+
+        function loginAdm() {
+            const passInput = /** @type {HTMLInputElement | null} */ (document.getElementById('adm-pass'));
+            const errMsg = document.getElementById('adm-err');
+            const panel = document.getElementById('adm-panel');
+            const pass = passInput ? passInput.value : '';
+
+            if (pass === '6956') {
+                sessionStorage.setItem('c38_adm', 'true');
+                closeModal('adm-login');
+                if (panel) panel.classList.remove('hidden');
+            } else if (errMsg) {
+                errMsg.style.display = 'block';
+            }
+        }
+
+        function addProduct() {
+            const nameEl = /** @type {HTMLInputElement | null} */ (document.getElementById('p-name'));
+            const catEl = /** @type {HTMLSelectElement | null} */ (document.getElementById('p-cat'));
+            const badgeEl = /** @type {HTMLSelectElement | null} */ (document.getElementById('p-badge'));
+            const priceEl = /** @type {HTMLInputElement | null} */ (document.getElementById('p-price'));
+            const imgEl = /** @type {HTMLInputElement | null} */ (document.getElementById('p-img'));
+            const descEl = /** @type {HTMLInputElement | null} */ (document.getElementById('p-desc'));
+
+            const name = nameEl ? nameEl.value.trim() : '';
+            const category = catEl ? catEl.value : 'celulares';
+            const badge = badgeEl ? badgeEl.value : 'Seminovo';
+            const price = priceEl ? priceEl.value.trim() : '';
+            const img = imgEl ? imgEl.value.trim() : '';
+            const desc = descEl ? descEl.value.trim() : '';
+
+            if (!name || !price) {
+                alert('Preencha pelo menos o nome e o preço.');
+                return;
+            }
+
+            products.unshift({
+                id: Date.now(),
+                name: name,
+                category: category,
+                badge: badge,
+                price: price,
+                img: img,
+                desc: desc || 'Consulte detalhes e disponibilidade pelo WhatsApp.'
+            });
+
+            localStorage.setItem('c38_products', JSON.stringify(products));
+
+            if (nameEl) nameEl.value = '';
+            if (priceEl) priceEl.value = '';
+            if (imgEl) imgEl.value = '';
+            if (descEl) descEl.value = '';
+
+            renderProducts();
+        }
+
+        renderProducts();
+    </script>
+</body>
+</html>
